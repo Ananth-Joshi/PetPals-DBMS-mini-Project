@@ -5,7 +5,7 @@ import mysql from 'mysql2/promise';
 import { dbconfig } from '@/config/dbconfig';
 
 export async function GET(request: Request, { params }: { params: { table: string } }) {
-    const { table } = params;
+    const { table } = await params;
     console.log(table);
     if (!table) {
         return NextResponse.json({ error: 'Table name is required' }, { status: 400 });
